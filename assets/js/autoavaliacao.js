@@ -100,6 +100,12 @@
 
   const $ = (sel) => document.querySelector(sel);
   const app = $('#autoavaliacao');
+  // A CSP não permite style="" vindo do HTML: larguras e cores são aplicadas pelo DOM (permitido).
+  const aplicarEstilos = (raiz) => {
+    raiz.querySelectorAll('[data-largura]').forEach((el) => { el.style.width = el.dataset.largura + '%'; });
+    raiz.querySelectorAll('[data-cor]').forEach((el) => { el.style.setProperty('--cor', el.dataset.cor); });
+  };
+  if (app) new MutationObserver(() => aplicarEstilos(app)).observe(app, { childList: true, subtree: true });
   if (!app) return;
 
   const estado = carregar() || { etapa: 0, dados: {}, respostas: {} };
@@ -132,7 +138,7 @@
     const total = DOMINIOS.length + 1;
     const passos = ['Dados', ...DOMINIOS.map((d) => d.nome), 'Resultado'];
     return `<ol class="aa-passos" aria-label="Etapas">${passos.map((p, i) => `<li class="${i < estado.etapa ? 'feito' : i === estado.etapa ? 'atual' : ''}"${i === estado.etapa ? ' aria-current="step"' : ''}><span>${i + 1}</span>${esc(p)}</li>`).join('')}</ol>
-      <div class="aa-barra" role="progressbar" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${estado.etapa}"><span style="width:${(estado.etapa / total) * 100}%"></span></div>`;
+      <div class="aa-barra" role="progressbar" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${estado.etapa}"><span data-largura="${(estado.etapa / total) * 100}"></span></div>`;
   }
 
   function telaInicial() {
@@ -433,21 +439,21 @@
             <h2 tabindex="-1">${esc(estado.dados.empresa)}</h2>
             <p class="aa-quem">Respondido por ${esc(estado.dados.nome)} (${esc(estado.dados.email)})</p>
           </div>
-          <div class="aa-geral" style="--cor:${nGeral.cor}">
+          <div class="aa-geral" data-cor="${nGeral.cor}">
             <strong>${geral}</strong><span>de 100</span><em>${nGeral.nome}</em>
           </div>
         </header>
         <p class="aa-nivel-texto">${esc(nGeral.texto)}</p>
-        <ul class="aa-legenda" aria-label="Níveis de maturidade">${NIVEIS.map((n) => `<li style="--cor:${n.cor}"${n === nGeral ? ' class="atual"' : ''}><span></span>${n.nome} <small>${n.de}–${n.ate}</small></li>`).join('')}</ul>
+        <ul class="aa-legenda" aria-label="Níveis de maturidade">${NIVEIS.map((n) => `<li data-cor="${n.cor}"${n === nGeral ? ' class="atual"' : ''}><span></span>${n.nome} <small>${n.de}–${n.ate}</small></li>`).join('')}</ul>
 
         <div class="grade grade-3 aa-cards">
-          ${DOMINIOS.map((d, i) => `<article class="item aa-card" style="--cor:${nivel(notas[i]).cor}">
+          ${DOMINIOS.map((d, i) => `<article class="item aa-card" data-cor="${nivel(notas[i]).cor}">
             <h3>${esc(d.nome)}</h3>
             <p class="aa-nota"><strong>${notas[i]}</strong>/100<span>${nivel(notas[i]).nome}</span></p>
-            <div class="aa-medidor" aria-hidden="true"><span style="width:${notas[i]}%"></span></div>
+            <div class="aa-medidor" aria-hidden="true"><span data-largura="${notas[i]}"></span></div>
             <ul class="aa-mapa">${d.perguntas.map((p, j) => {
               const v = estado.respostas[chave(d, j)] || 0;
-              return `<li><span class="aa-pontos" style="--cor:${corNota(v)}" aria-label="${v} de 4">${'●'.repeat(v)}${'○'.repeat(4 - v)}</span>${esc(p.titulo)}</li>`;
+              return `<li><span class="aa-pontos" data-cor="${corNota(v)}" aria-label="${v} de 4">${'●'.repeat(v)}${'○'.repeat(4 - v)}</span>${esc(p.titulo)}</li>`;
             }).join('')}</ul>
             <p class="aa-ref">Base: ${esc(d.referencias)}</p>
           </article>`).join('')}

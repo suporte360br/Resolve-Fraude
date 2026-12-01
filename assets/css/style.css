@@ -373,3 +373,10 @@ details p { margin: .75rem 0 0; color: var(--texto-suave); }
 .post-temas { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .9rem; }
 .post-temas span { font-size: .72rem; padding: .15rem .55rem; border-radius: 999px; border: 1px solid var(--borda); color: var(--texto-suave); }
 .contato-email + .contato-email { margin-top: -1.2rem; }
+
+/* Utilitários (substituem estilos inline, exigido pela CSP) */
+.titulo-pagina { font-size: clamp(2rem, 5vw, 2.8rem) !important; margin: 0 0 1rem !important; }
+.titulo-pagina.mt-05 { margin-top: .5rem !important; }
+.destaque-amarelo { color: var(--amarelo) !important; }
+.mt-3 { margin-top: 3rem !important; }
+.texto-estreito { max-width: 720px !important; margin: 0 auto 24px !important; }
