@@ -414,7 +414,7 @@ details p { margin: .75rem 0 0; color: var(--texto-suave); }
 .video-item .rotulo { margin: 0 0 .4rem; }
 .video-item p { color: var(--texto-suave); }
 .video-item details p { color: var(--texto-suave); line-height: 1.7; }
-.radar-proximos { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; text-align: left; }
+.radar-proximos { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; text-align: left; }
 .radar-proximos a { display: flex; flex-direction: column; gap: .2rem; padding: 1rem 1.2rem; border: 1px solid var(--borda); border-left: 4px solid var(--amarelo); border-radius: 6px; text-decoration: none; background: var(--fundo-alt); }
 .radar-proximos strong { color: #fff; }
 .radar-proximos span { color: var(--texto-suave); font-size: .9rem; }
