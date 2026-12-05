@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://7fiafljuuhmkgyirkjknftcfim0beiwi.lambda-url.sa-east-1.on.aws; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://7fiafljuuhmkgyirkjknftcfim0beiwi.lambda-url.sa-east-1.on.aws; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'self'; form-action 'self' mailto:; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Consultoria em Prevenção à Fraude para Empresas | Resolve Fraude</title>
@@ -26,11 +26,27 @@
   <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="preload" as="image" href="assets/img/hero.webp" imagesrcset="assets/img/hero-800.webp 800w, assets/img/hero.webp 1600w" imagesizes="100vw" fetchpriority="high">
-  <link rel="stylesheet" href="assets/css/style.css?v=21">
+  <link rel="stylesheet" href="assets/css/style.css?v=22">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
+      {
+        "@type": "VideoObject",
+        "@id": "https://resolvefraude.com.br/radar/#video-apresentacao",
+        "name": "Conheça o Radar, mascote da Resolve Fraude",
+        "description": "O Radar se apresenta: a missão da Resolve Fraude de ajudar empresas a prevenir, identificar e enfrentar fraudes corporativas.",
+        "thumbnailUrl": "https://resolvefraude.com.br/assets/img/radar-video-apresentacao.webp",
+        "uploadDate": "2026-12-05",
+        "duration": "PT31S",
+        "inLanguage": "pt-BR",
+        "embedUrl": "https://www.youtube-nocookie.com/embed/RKhb7ykqsxg",
+        "url": "https://www.youtube.com/shorts/RKhb7ykqsxg",
+        "transcript": "Olá, eu sou o Radar, o mascote da Resolve Fraude. Nossa missão é ajudar empresas a prevenir, identificar e enfrentar fraudes corporativas. Atuamos com consultoria, treinamentos e conscientização, e eu estou aqui para compartilhar conhecimento, apresentar situações do dia a dia e mostrar como proteger o seu negócio. Acompanhe a Resolve Fraude. Juntos, podemos fortalecer a cultura de integridade.",
+        "publisher": {
+          "@id": "https://resolvefraude.com.br/#org"
+        }
+      },
       {
         "@type": "ProfessionalService",
         "@id": "https://resolvefraude.com.br/#org",
@@ -60,7 +76,8 @@
           "Engenharia social"
         ],
         "sameAs": [
-          "https://www.linkedin.com/company/resolve-fraude/"
+          "https://www.linkedin.com/company/resolve-fraude/",
+          "https://www.youtube.com/@ResolveFraude"
         ]
       },
       {
@@ -180,6 +197,26 @@
       </div>
     </section>
 
+    <section id="radar" class="secao secao-alt">
+      <div class="container radar-grade">
+        <div class="radar-texto">
+          <span class="rotulo">Nosso mascote</span>
+          <h2>Conheça o Radar</h2>
+          <p class="radar-lema">Sempre atento. Sempre à frente da fraude.</p>
+          <p>Seu parceiro na prevenção a fraudes e na construção de uma cultura de integridade. O Radar é o mascote e embaixador da Resolve Fraude: de maneira simples, objetiva e didática, apresenta conceitos, situações do cotidiano corporativo, riscos e boas práticas para ajudar empresas e profissionais a prevenir, identificar e combater fraudes.</p>
+          <p class="radar-frase">Conhecimento é a primeira linha de defesa contra a fraude.</p>
+          <div class="botoes">
+            <a class="botao" href="radar/">Série Radar Explica</a>
+            <a class="botao botao-contorno" href="autoavaliacao/">Fazer a autoavaliação</a>
+          </div>
+        </div>
+        <figure class="radar-video">
+          <a class="video-facade" href="https://www.youtube.com/shorts/RKhb7ykqsxg" data-youtube="RKhb7ykqsxg" data-titulo="Conheça o Radar, mascote da Resolve Fraude"><img src="assets/img/radar-video-apresentacao.webp" width="540" height="960" alt="Capa do vídeo: Radar, o mascote da Resolve Fraude, de óculos e camisa polo preta, com o título Conheça o Radar, nosso mascote" loading="lazy"><span class="video-play" aria-hidden="true"></span><span class="video-duracao">0:31</span><span class="sr-only">Assistir ao vídeo: Conheça o Radar, mascote da Resolve Fraude</span></a>
+          <figcaption>Assista ao vídeo de apresentação.</figcaption>
+        </figure>
+      </div>
+    </section>
+
     <section class="faixa">
       <div class="container">
         <div>
@@ -235,6 +272,7 @@
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>São Paulo – SP</li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><a href="mailto:contato@resolvefraude.com.br">contato@resolvefraude.com.br</a></li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg><a href="https://www.linkedin.com/company/resolve-fraude/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/></svg><a href="https://www.youtube.com/@ResolveFraude" target="_blank" rel="noopener">YouTube</a></li>
         </ul>
         <a class="botao botao-pequeno" href="contatos/">Fale conosco</a>
       </div>
@@ -248,6 +286,7 @@
           <li><a href="contatos/">Contatos</a></li>
           <li><a href="treinamentos/">Treinamentos</a></li>
           <li><a href="autoavaliacao/">Autoavaliação</a></li>
+          <li><a href="radar/">Radar Explica</a></li>
           <li><a href="privacidade.html">Privacidade</a></li>
           <li><a href="https://naocaianogolpe.com.br/">Não Caia no Golpe (projeto social)</a></li>
         </ul>
@@ -259,6 +298,6 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js"></script>
+  <script src="assets/js/main.js?v=2"></script>
 </body>
 </html>
