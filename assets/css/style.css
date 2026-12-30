@@ -494,3 +494,6 @@ details p { margin: .75rem 0 0; color: var(--texto-suave); }
   .radar-resposta { grid-template-columns: 1fr; }
   .radar-resposta > img { width: 52px; height: 52px; }
 }
+
+/* O balão do Radar não cobre a resposta do blog */
+body:has(.radar-resposta:not([hidden])) .radar-flutuante { display: none; }
