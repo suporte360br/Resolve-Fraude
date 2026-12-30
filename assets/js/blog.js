@@ -3,18 +3,21 @@
   const area = document.querySelector('[data-blog-filtros]');
   if (!area) return;
   const cards = [...document.querySelectorAll('#artigos .post-card')];
-  const busca = area.querySelector('#busca-blog');
+  const busca = document.querySelector('#busca-blog');
   const botoes = [...area.querySelectorAll('[data-tema]')];
   const contador = area.querySelector('.blog-contador');
+  const achados = document.querySelector('.blog-achados');
   const vazio = document.querySelector('.blog-vazio');
   const normalizar = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
   let tema = 'todos';
+  // frase longa ou com "?" é pergunta para o Radar: não filtra os cartões
+  const ehPergunta = (s) => s.includes('?') || s.trim().split(/\s+/).length > 3;
 
   // texto pesquisável de cada card (título, resumo, temas e palavras extras)
   cards.forEach((c) => { c.dataset.indice = normalizar(`${c.textContent} ${c.dataset.temas || ''} ${c.dataset.busca || ''}`); });
 
   function aplicar() {
-    const termos = normalizar(busca.value.trim()).split(/\s+/).filter(Boolean);
+    const termos = ehPergunta(busca.value) ? [] : normalizar(busca.value.trim()).split(/\s+/).filter(Boolean);
     let n = 0;
     cards.forEach((c) => {
       const okTema = tema === 'todos' || (c.dataset.temas || '').split(' ').includes(tema);
@@ -25,10 +28,14 @@
     });
     contador.textContent = n === cards.length ? `${n} artigos` : `${n} de ${cards.length} artigos`;
     vazio.hidden = n !== 0;
+    // aviso junto do campo, porque os cartões ficam mais abaixo
+    achados.hidden = !termos.length;
+    achados.firstElementChild.textContent = n === 1 ? 'Ver 1 artigo encontrado' : `Ver ${n} artigos encontrados`;
+    if (!n) achados.hidden = true;
     // guarda o estado no endereço, para compartilhar o filtro
     const p = new URLSearchParams();
     if (tema !== 'todos') p.set('tema', tema);
-    if (busca.value.trim()) p.set('q', busca.value.trim());
+    if (busca.value.trim() && !ehPergunta(busca.value)) p.set('q', busca.value.trim());
     history.replaceState(null, '', `${location.pathname}${p.toString() ? `?${p}` : ''}#artigos`);
   }
 
@@ -38,7 +45,6 @@
     aplicar();
   }));
   busca.addEventListener('input', aplicar);
-  area.querySelector('form').addEventListener('submit', (e) => e.preventDefault());
   document.querySelector('[data-limpar]').addEventListener('click', () => {
     busca.value = '';
     tema = 'todos';
