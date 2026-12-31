@@ -26,7 +26,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="preload" as="image" href="assets/img/hero.webp" imagesrcset="assets/img/hero-800.webp 800w, assets/img/hero.webp 1600w" imagesizes="100vw" fetchpriority="high">
-  <link rel="stylesheet" href="assets/css/style.css?v=24">
+  <link rel="stylesheet" href="assets/css/style.css?v=25">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -166,6 +166,28 @@
       </div>
     </section>
 
+    <section id="pergunte-ao-radar" class="secao-alt pergunta-inicio">
+      <div class="container pergunta-inicio-grade">
+        <img src="assets/img/radar-avatar.webp" width="160" height="160" alt="Radar, o mascote da Resolve Fraude" loading="lazy">
+        <div>
+          <span class="rotulo">Novo: pergunte à IA</span>
+          <h2>Tem uma dúvida? Pergunte ao Radar</h2>
+          <p>Escreva sua pergunta sobre fraude, compliance ou privacidade. O Radar responde na hora, com base nos artigos do nosso blog.</p>
+          <form class="blog-busca" action="blog/" data-leva-pergunta>
+            <label for="pergunta-inicio" class="visualmente-oculto">Sua pergunta para o Radar</label>
+            <input id="pergunta-inicio" type="text" minlength="5" maxlength="300" required placeholder="Ex.: como evitar o golpe do falso fornecedor?" autocomplete="off">
+            <button type="submit" class="botao">Perguntar ao Radar</button>
+          </form>
+          <div class="blog-exemplos" aria-label="Exemplos de perguntas">
+            <button type="button">Como evitar chargeback?</button>
+            <button type="button">Quais são os sinais de fraude interna?</button>
+            <button type="button">Recebi um Pix por engano. E agora?</button>
+          </div>
+          <p class="blog-aviso">Resposta gerada por inteligência artificial. Não escreva dados pessoais ou sigilosos. <a href="privacidade.html">Privacidade</a></p>
+        </div>
+      </div>
+    </section>
+
     <section id="servicos" class="secao">
       <div class="container">
         <h2 class="centro">Nossos Serviços</h2>
@@ -284,5 +306,6 @@
   </footer>
 
   <script src="assets/js/main.js?v=2"></script>
+  <script src="assets/js/pergunta.js?v=2"></script>
 </body>
 </html>

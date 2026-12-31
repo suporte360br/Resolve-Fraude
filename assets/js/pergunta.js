@@ -1,4 +1,24 @@
 // Pergunte ao Radar: envia a pergunta ao serviço de IA e mostra a resposta com os artigos usados
+const CHAVE_PERGUNTA = 'radar-pergunta';
+
+// Página inicial: leva a pergunta para o blog pelo navegador (sessionStorage), sem expor o texto no endereço
+(() => {
+  const form = document.querySelector('[data-leva-pergunta]');
+  if (!form) return;
+  const campo = form.querySelector('input');
+  const levar = (texto) => {
+    try { sessionStorage.setItem(CHAVE_PERGUNTA, texto); } catch (_) { /* sem sessionStorage: abre o blog sem a pergunta */ }
+    location.href = form.action;
+  };
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const texto = campo.value.trim();
+    if (texto.length < 5) { campo.focus(); return; }
+    levar(texto);
+  });
+  form.parentElement.querySelectorAll('.blog-exemplos button').forEach((b) => b.addEventListener('click', () => levar(b.textContent)));
+})();
+
 (() => {
   const form = document.querySelector('[data-pergunta]');
   if (!form) return;
@@ -34,7 +54,8 @@
     if (nota) corpo.append(criar('p', nota, 'radar-nota'));
     painel.replaceChildren(img, corpo);
     painel.hidden = false;
-    painel.scrollIntoView({ block: 'nearest' });
+    // resposta alta (celular): começa a leitura pelo início
+    painel.scrollIntoView({ block: painel.offsetHeight > innerHeight * 0.6 ? 'start' : 'nearest' });
   }
 
   async function perguntar() {
@@ -56,9 +77,17 @@
   }
 
   form.addEventListener('submit', (e) => { e.preventDefault(); perguntar(); });
-  document.querySelectorAll('.blog-exemplos button').forEach((b) => b.addEventListener('click', () => {
-    campo.value = b.textContent;
+  const fazer = (texto) => {
+    campo.value = texto;
     campo.dispatchEvent(new Event('input'));
     perguntar();
-  }));
+  };
+  document.querySelectorAll('.blog-exemplos button').forEach((b) => b.addEventListener('click', () => fazer(b.textContent)));
+
+  // pergunta feita na página inicial (usada uma vez só)
+  try {
+    const trazida = sessionStorage.getItem(CHAVE_PERGUNTA);
+    sessionStorage.removeItem(CHAVE_PERGUNTA);
+    if (trazida) fazer(trazida.slice(0, 300));
+  } catch (_) { /* sem sessionStorage */ }
 })();

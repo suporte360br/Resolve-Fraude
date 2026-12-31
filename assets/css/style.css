@@ -497,3 +497,19 @@ details p { margin: .75rem 0 0; color: var(--texto-suave); }
 
 /* O balão do Radar não cobre a resposta do blog */
 body:has(.radar-resposta:not([hidden])) .radar-flutuante { display: none; }
+
+/* Chamada do Pergunte ao Radar na página inicial */
+.pergunta-inicio { padding: 48px 0; }
+.pergunta-inicio-grade { display: grid; grid-template-columns: 160px 1fr; gap: 2.5rem; align-items: center; }
+.pergunta-inicio-grade > img { width: 160px; height: 160px; border-radius: 50%; border: 3px solid var(--amarelo); }
+.pergunta-inicio h2 { margin: .2rem 0 .8rem; }
+.pergunta-inicio p { color: var(--texto-suave); margin: 0 0 1.2rem; max-width: 46rem; }
+.pergunta-inicio .blog-busca { display: flex; gap: .6rem; max-width: 760px; }
+.pergunta-inicio .blog-busca input { flex: 1; min-width: 0; max-width: none; border-radius: 6px; border-color: #6d747e; }
+.pergunta-inicio .blog-busca .botao { white-space: nowrap; }
+.pergunta-inicio .blog-aviso { font-size: .85rem; margin: 1rem 0 0; }
+@media (max-width: 700px) {
+  .pergunta-inicio-grade { grid-template-columns: 1fr; gap: 1rem; }
+  .pergunta-inicio-grade > img { width: 88px; height: 88px; }
+  .pergunta-inicio .blog-busca { flex-direction: column; }
+}
