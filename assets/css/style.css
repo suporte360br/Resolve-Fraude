@@ -146,14 +146,15 @@ details p { margin: .75rem 0 0; color: var(--texto-suave); }
 .rodape a { color: var(--texto); text-decoration: none; transition: color .2s; }
 .rodape a:hover { color: var(--amarelo); }
 .rodape h3 { color: var(--amarelo); font-size: .85rem; text-transform: uppercase; letter-spacing: .12em; margin: .9rem 0 1.2rem; }
-.rodape-grade { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 3rem; align-items: start; }
+.rodape-grade { display: grid; grid-template-columns: 1.4fr 1fr 1.1fr .8fr; gap: 2.5rem; align-items: start; }
 .rodape-marca p { margin: 1.2rem 0 0; max-width: 40ch; line-height: 1.7; opacity: .8; }
 .rodape-marca .marca img { width: 44px; height: 44px; }
 .rodape-contato li { display: flex; align-items: center; gap: .65rem; margin-bottom: .8rem; }
 .rodape-contato svg { width: 18px; height: 18px; flex: none; fill: none; stroke: var(--amarelo); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .rodape .botao-pequeno { padding: .55rem 1.2rem; font-size: .8rem; margin-top: .6rem; color: var(--texto-cartao); }
 .rodape .botao-pequeno:hover { color: var(--texto-cartao); }
-.rodape-links { display: grid; grid-template-columns: repeat(2, max-content); gap: .8rem 2.5rem; }
+.rodape-projetos li { margin-bottom: .8rem; }
+.rodape-links { display: grid; grid-template-columns: repeat(2, max-content); gap: .8rem 1.8rem; }
 @media (max-width: 480px) { .rodape-links { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem 1.2rem; } }
 .rodape-base { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .5rem 1.5rem; margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--borda); font-size: .85rem; opacity: .7; }
 .rodape-base p { margin: 0; }
@@ -195,6 +196,8 @@ details p { margin: .75rem 0 0; color: var(--texto-suave); }
 
 @media (max-width: 860px) {
   .grade-3, .duas-colunas { grid-template-columns: 1fr; }
+}
+@media (max-width: 1020px) {
   .rodape-grade { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
   .rodape-marca { grid-column: 1 / -1; }
 }
